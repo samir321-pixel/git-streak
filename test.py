@@ -34,19 +34,19 @@ def exec():
     txt = datetime.datetime.now()
     x = str(txt).replace(":", "-")
     upload_file = "test.py"
-    FOLDER_EMPL_IN_GIT = f"{x}/regular/sam"
+    FOLDER_EMPL_IN_GIT = f"{x}/daily/sam"
     commit = "test"
-    ACCESS_TOKEN = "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"
-    # ACCESS_TOKEN = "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"
+    # ACCESS_TOKEN = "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"
+    ACCESS_TOKEN = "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"
     GITHUB_REPO = "test"
-    GIT_BRANCH = "main"
+    GIT_BRANCH = "master"
     upload_to_git(ACCESS_TOKEN, GITHUB_REPO, GIT_BRANCH, upload_file, FOLDER_EMPL_IN_GIT, commit)
 
 
 for i in range(0, 1):
     while True:
         try:
-            schedule.every(2).minutes.do(exec())
+            schedule.every(21600).minutes.do(exec())
         except Exception as e:
             print("check error", e, 'break')
             time.sleep(10)
