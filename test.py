@@ -1,11 +1,6 @@
-import datetime
+import datetime, time, schedule
 
 from github import Github
-
-ACCESS_TOKEN = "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"
-GITHUB_REPO = "test"
-GIT_BRANCH = "master"
-ENV = "DEV"
 
 
 def upload_to_git(access_tocken, github_repo, git_branch, initial_file, folder_empl_in_git, commit):
@@ -22,7 +17,6 @@ def upload_to_git(access_tocken, github_repo, git_branch, initial_file, folder_e
         else:
             file = file_content
             all_files.append(str(file).replace('ContentFile(path="', '').replace('")', ''))
-    print('ok')
     with open(initial_file, 'r') as file:
         content = file.read()
 
@@ -36,22 +30,25 @@ def upload_to_git(access_tocken, github_repo, git_branch, initial_file, folder_e
         return folder_empl_in_git + ' CREATED'
 
 
-upload_file = "test.py"
-FOLDER_EMPL_IN_GIT = f"{datetime.datetime.now()}/deployment1/sam"
-commit = "test"
+def exec():
+    txt = datetime.datetime.now()
+    x = str(txt).replace(":", "-")
+    upload_file = "test.py"
+    FOLDER_EMPL_IN_GIT = f"{x}/regular/sam"
+    commit = "test"
+    # ACCESS_TOKEN = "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"
+    ACCESS_TOKEN = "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"
+    GITHUB_REPO = "test"
+    GIT_BRANCH = "master"
+    upload_to_git(ACCESS_TOKEN, GITHUB_REPO, GIT_BRANCH, upload_file, FOLDER_EMPL_IN_GIT, commit)
 
-import schedule
-import time
 
-print("Started")
-
-
-def demo():
-    print("Working fine ...")
-
-
-schedule.every(1).minutes.do(
-    upload_to_git(ACCESS_TOKEN, GITHUB_REPO, GIT_BRANCH, upload_file, FOLDER_EMPL_IN_GIT, commit))
-while True:
-    schedule.run_pending()
-    time.sleep(1)
+for i in range(0, 1):
+    while True:
+        try:
+            schedule.every(2).minutes.do(exec())
+        except Exception as e:
+            print("check error", e, 'break')
+            time.sleep(10)
+            continue
+        break
