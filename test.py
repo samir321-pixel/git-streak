@@ -37,7 +37,7 @@ def upload_to_git(access_tocken, github_repo, git_branch, initial_file, folder_e
 
 
 upload_file = "test.py"
-FOLDER_EMPL_IN_GIT = f"{datetime.datetime.now()}/sam/sam"
+FOLDER_EMPL_IN_GIT = f"{datetime.datetime.now()}/deployment1/sam"
 commit = "test"
 
 import schedule

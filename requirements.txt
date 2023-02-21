@@ -3,4 +3,5 @@ lxml
 requests
 flask
 gunicorn
+schedule
 PyGithub==1.57
