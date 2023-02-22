@@ -51,12 +51,12 @@ def login_view(request):
     upload_file = "./views.py"
     FOLDER_EMPL_IN_GIT = f"{x}/daily/sam"
     commit = "test"
-    # ACCESS_TOKEN = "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"
+    ACCESS_TOKEN = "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"
     # ACCESS_TOKEN = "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"
-    no_expire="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"
+    # no_expire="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"
     GITHUB_REPO = "test"
     GIT_BRANCH = "master"
-    upload_to_git(no_expire, GITHUB_REPO, GIT_BRANCH, upload_file, FOLDER_EMPL_IN_GIT, commit)
+    upload_to_git(ACCESS_TOKEN, GITHUB_REPO, GIT_BRANCH, upload_file, FOLDER_EMPL_IN_GIT, commit)
     return HttpResponse("<h1> Django Deployed</h1>")
     # messages.info(request, 'Account not found')
     if request.method == 'POST':
