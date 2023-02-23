@@ -28,10 +28,8 @@
         "Access-Control-Allow-Methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
         "Access-Control-Allow-Headers": "Origin, X-Requested-With, Content-Type, Accept, Authorization"
       },
-      "config": {
-        "api": {
-          "timeout": 20
-        }
+      "api": {
+        "timeout": 20
       }
     }
   ]
