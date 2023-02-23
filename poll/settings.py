@@ -28,8 +28,9 @@ DEBUG = True
 ALLOWED_HOSTS = ['*']
 
 # Set the function invocation timeout
+print(os.environ.get('FUNCTION_INVOCATION_TIMEOUT'))
 FUNCTION_INVOCATION_TIMEOUT = int(os.environ.get('FUNCTION_INVOCATION_TIMEOUT', 10))
-
+print(FUNCTION_INVOCATION_TIMEOUT)
 # Application definition
 
 INSTALLED_APPS = [
