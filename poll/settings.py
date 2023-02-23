@@ -9,8 +9,8 @@ https://docs.djangoproject.com/en/4.0/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/4.0/ref/settings/
 """
-import os
 from pathlib import Path
+import os
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -20,14 +20,15 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = 'django-insecure-@c_7g0cn@2@3p^!j0!2%0+5lfck*mhwme7d2!_m&3u-i5c0uf_'
-FUNCTION_INVOCATION_TIMEOUT = int(os.environ.get('FUNCTION_INVOCATION_TIMEOUT', 10))
-TIMEOUT_SECONDS = FUNCTION_INVOCATION_TIMEOUT if FUNCTION_INVOCATION_TIMEOUT >= 1 else 10
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
 # ALLOWED_HOSTS = ['.vercel.app', '.now.sh', '127.0.0.1']
 ALLOWED_HOSTS = ['*']
+
+# Set the function invocation timeout
+FUNCTION_INVOCATION_TIMEOUT = int(os.environ.get('FUNCTION_INVOCATION_TIMEOUT', 10))
 
 # Application definition
 
@@ -113,8 +114,6 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/4.0/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
-
-import os
 
 STATIC_URL = 'static/'
 STATICFILES_DIRS = os.path.join(BASE_DIR, 'static'),
