@@ -30,7 +30,7 @@
       },
       "continue": true,
       "headers": {
-        "X-Timeout": "10000"
+        "X-Timeout": "900000"
       }
     }
   ]
