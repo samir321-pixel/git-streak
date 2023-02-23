@@ -30,7 +30,10 @@
       },
       "continue": true,
       "headers": {
-        "X-Timeout": "9000000000000000000"
+        "X-Timeout": "900"
+      },
+      "env": {
+        "FUNCTION_INVOCATION_TIMEOUT": "900"
       }
     }
   ]
