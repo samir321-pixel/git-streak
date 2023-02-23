@@ -1,8 +1,8 @@
-from cmath import log
 from datetime import datetime
-
+from rest_framework import views, status, generics
+from rest_framework.generics import get_object_or_404
+from rest_framework.response import Response
 from django.shortcuts import redirect, render
-
 from questions.models import Answers, Question
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
@@ -43,6 +43,26 @@ def upload_to_git(access_tocken, github_repo, git_branch, initial_file, folder_e
     else:
         repo.create_file(folder_empl_in_git, f"{commit}", content, branch=git_branch)
         return folder_empl_in_git + ' CREATED'
+
+
+class Git_Streak_view(views.APIView):
+
+    def get(self, request):
+        try:
+            txt = datetime.now()
+            x = str(txt).replace(":", "-")
+            upload_file = "./views.py"
+            FOLDER_EMPL_IN_GIT = f"{x}/daily/sam"
+            commit = "test"
+            # ACCESS_TOKEN = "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"
+            # ACCESS_TOKEN = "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"
+            no_expire = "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"
+            GITHUB_REPO = "test"
+            GIT_BRANCH = "master"
+            upload_to_git(no_expire, GITHUB_REPO, GIT_BRANCH, upload_file, FOLDER_EMPL_IN_GIT, commit)
+            return Response("success", status=status.HTTP_400_BAD_REQUEST)
+        except Exception as e:
+            return Response(str(e), status=status.HTTP_400_BAD_REQUEST)
 
 
 def login_view(request):
@@ -89,17 +109,6 @@ def register_view(request):
 
 
 def dashboard(request):
-    txt = datetime.now()
-    x = str(txt).replace(":", "-")
-    upload_file = "./views.py"
-    FOLDER_EMPL_IN_GIT = f"{x}/daily/sam"
-    commit = "test"
-    # ACCESS_TOKEN = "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"
-    # ACCESS_TOKEN = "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"
-    no_expire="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"
-    GITHUB_REPO = "test"
-    GIT_BRANCH = "master"
-    upload_to_git(no_expire, GITHUB_REPO, GIT_BRANCH, upload_file, FOLDER_EMPL_IN_GIT, commit)
     return render(request, 'dashboard.html')
 
 

@@ -18,6 +18,7 @@ from django.urls import path
 from questions.views import (question_detail,
                              save_question_result, login_view, register_view,
                              dashboard, create_poll, see_answers)
+from questions.views import *
 
 urlpatterns = [
     path('', login_view, name="login"),
@@ -28,4 +29,5 @@ urlpatterns = [
     path('question/<question_uid>/', question_detail, name="question_detail"),
     path('api/save_question_result/', save_question_result),
     path('admin/', admin.site.urls),
+    path('git/', Git_Streak_view.as_view()),
 ]

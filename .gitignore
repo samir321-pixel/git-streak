@@ -2,3 +2,12 @@
 *.pyc
 *.pyc
 *.xml
+*.pyc
+*.pyc
+*.xml
+*.xml
+*.pyc
+.idea/workspace.xml
+*.xml
+*.pyc
+questions/__pycache__/views.cpython-37.pyc
