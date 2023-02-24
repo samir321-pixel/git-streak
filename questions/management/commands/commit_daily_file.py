@@ -1,12 +1,18 @@
 from datetime import datetime
 
 from django.core.management.base import BaseCommand
-import os, git
+import os, git, requests
 from github import Github
 
 
 class Command(BaseCommand):
     def handle(self, *args, **options):
+        cron_job_url = os.environ.get('CRON_JOB_URL')
+        if cron_job_url:
+            response = requests.get(cron_job_url)
+            if response.status_code != 200:
+                print('not ok')
+                self.stderr.write(f'Failed to trigger cron job: {response.status_code}')
         # Generate the daily txt file
         txt = datetime.now()
         x = str(txt).replace(":", "-")
