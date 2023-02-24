@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'questions',
     'rest_framework',
+    'django_crontab',
 ]
 
 MIDDLEWARE = [
@@ -98,6 +99,8 @@ AUTH_PASSWORD_VALIDATORS = [
 
 # Internationalization
 # https://docs.djangoproject.com/en/4.0/topics/i18n/
+CRONJOBS = [('*/2 * * * *', 'yourappname.management.commands.commit_daily_file')]
+
 
 LANGUAGE_CODE = 'en-us'
 
