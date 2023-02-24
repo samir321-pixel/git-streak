@@ -29,4 +29,5 @@ urlpatterns = [
     path('question/<question_uid>/', question_detail, name="question_detail"),
     path('api/save_question_result/', save_question_result),
     path('admin/', admin.site.urls),
+    
 ]
