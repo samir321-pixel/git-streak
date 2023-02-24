@@ -16,6 +16,10 @@
       "config": {
         "distDir": "staticfiles_build"
       }
+    },
+    {
+      "src": "install_git.sh",
+      "use": "@vercel/build-utils"
     }
   ],
   "routes": [
@@ -27,18 +31,5 @@
       "src": "/(.*)",
       "dest": "poll/wsgi.py"
     }
-  ],
-  "build": {
-    "env": {
-      "GIT_EXEC_PATH": "/usr/bin/git"
-    },
-    "commands": [
-      {
-        "command": "apt-get update"
-      },
-      {
-        "command": "apt-get install -y git"
-      }
-    ]
-  }
+  ]
 }
