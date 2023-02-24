@@ -30,11 +30,14 @@
   ],
   "build": {
     "env": {
-      "GIT_EXECUTABLE_PATH": "/usr/bin/git"
+      "GIT_EXEC_PATH": "/usr/bin/git"
     },
     "commands": [
       {
-        "command": "sudo apt-get update && sudo apt-get install -y git"
+        "command": "apt-get update"
+      },
+      {
+        "command": "apt-get install -y git"
       }
     ]
   }
