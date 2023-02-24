@@ -27,7 +27,7 @@ DEBUG = True
 
 ALLOWED_HOSTS = ['*']
 
-FUNCTION_INVOCATION_TIMEOUT = int(os.environ.get('FUNCTION_INVOCATION_TIMEOUT', 600))
+
 # Application definition
 
 INSTALLED_APPS = [
