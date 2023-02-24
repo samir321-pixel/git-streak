@@ -19,11 +19,7 @@
     },
     {
       "src": "install_git.sh",
-      "use": "@vercel/build-utils",
-      "commands": [
-        "chmod +x install_git.sh",
-        "./install_git.sh"
-      ]
+      "use": "@vercel/build-utils"
     }
   ],
   "routes": [
