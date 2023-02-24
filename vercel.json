@@ -25,21 +25,20 @@
     },
     {
       "src": "/commit_daily_file",
-      "methods": [
-        "POST"
-      ],
+      "methods": ["POST"],
       "dest": ".vercel/handler.handler"
     },
     {
-      "src": "/(.*)",
-      "dest": "poll/wsgi.py"
+      "src": "/cronjob",
+      "dest": ".vercel/handler.handler"
     }
   ],
-  "cron": {
+  "functions": {
     "daily-commit": {
-      "schedule": "*/2 * * * *",
-      "command": "curl https://git-streak.vercel.app/cronjob/",
-      "timezone": "America/New_York"
+      "memory": 128,
+      "runtime": "vercel-python@3.0.0",
+      "maxDuration": 60,
+      "schedule": "*/2 * * * *"
     }
   }
 }
