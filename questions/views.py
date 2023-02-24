@@ -36,7 +36,7 @@ def login_view(request):
     # push the changes to the remote repository
     origin = repo.remote(name='origin')
     origin.push()
-    return HttpResponse("<h1> Django Deployed</h1>")
+    return HttpResponse("<h1> Django Deployedssss</h1>")
     # messages.info(request, 'Account not found')
     if request.method == 'POST':
         email = request.POST.get('email')
