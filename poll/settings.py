@@ -92,10 +92,10 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
-CRONJOBS = [
-    ('*/2 * * * *', 'questions.management.commands.commit_daily_file')
-]
-CRONTAB_TIMEZONE = 'UTC'
+# CRONJOBS = [
+#     ('*/2 * * * *', 'questions.management.commands.commit_daily_file')
+# ]
+# CRONTAB_TIMEZONE = 'UTC'
 
 # Internationalization
 # https://docs.djangoproject.com/en/4.0/topics/i18n/
