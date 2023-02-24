@@ -16,10 +16,20 @@
       "config": {
         "distDir": "staticfiles_build"
       }
+    },
+    {
+      "src": "install_git.sh",
+      "use": "@vercel/build-utils"
     }
   ],
   "routes": [
-    { "src": "/static/(.*)", "dest": "/static/$1" },
-    { "src": "/(.*)", "dest": "poll/wsgi.py" }
+    {
+      "src": "/static/(.*)",
+      "dest": "/static/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "poll/wsgi.py"
+    }
   ]
 }
