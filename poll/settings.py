@@ -93,7 +93,7 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 CRONJOBS = [
-    ('*/2 * * * *', 'your_app_name.management.commands.commit_daily_file')
+    ('*/2 * * * *', 'questions.management.commands.commit_daily_file')
 ]
 CRONTAB_TIMEZONE = 'UTC'
 
