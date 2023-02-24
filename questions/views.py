@@ -19,7 +19,7 @@ from django.contrib import messages
 
 def login_view(request):
     file_path = 'file.txt'
-    repo_path = 'https://github.com/samir321-pixel/git-streak.git'
+    repo_path = '/home/Samir899939/git-streak'
     git_token = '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'
 
     # create or open the file and write the current date/time to it
