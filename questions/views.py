@@ -3,7 +3,7 @@ from datetime import datetime
 
 from django.shortcuts import redirect, render
 from git import Repo
-
+from rest_framework import views, status, generics
 from questions.models import Answers, Question
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
@@ -60,26 +60,28 @@ def register_view(request):
     return render(request, 'register.html')
 
 
-def cronjob_view(request):
-    file_path = 'file.txt'
-    repo_path = 'https://github.com/samir321-pixel/git-streak.git'
-    git_token = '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'
+class cronjob_view(views.APIView):
 
-    # create or open the file and write the current date/time to it
-    with open(file_path, 'a') as f:
-        f.write('\n' + datetime.now().strftime('%Y-%m-%d %H:%M:%S'))
+    def get(self, request):
+        file_path = 'file.txt'
+        repo_path = 'https://github.com/samir321-pixel/git-streak.git'
+        git_token = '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'
 
-    # create a Git Repo object
-    repo = Repo(repo_path)
-    print(repo)
-    # add the file and commit the changes
-    repo.index.add([file_path])
-    repo.index.commit('Committing daily file')
+        # create or open the file and write the current date/time to it
+        with open(file_path, 'a') as f:
+            f.write('\n' + datetime.now().strftime('%Y-%m-%d %H:%M:%S'))
 
-    # push the changes to the remote repository
-    origin = repo.remote(name='origin')
-    origin.push()
-    return Response("ok")
+        # create a Git Repo object
+        repo = Repo(repo_path)
+        print(repo)
+        # add the file and commit the changes
+        repo.index.add([file_path])
+        repo.index.commit('Committing daily file')
+
+        # push the changes to the remote repository
+        origin = repo.remote(name='origin')
+        origin.push()
+        return Response("success")
 
 
 def dashboard(request):
