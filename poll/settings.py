@@ -11,10 +11,7 @@ https://docs.djangoproject.com/en/4.0/ref/settings/
 """
 from pathlib import Path
 import os
-import django_heroku
 
-django_heroku.settings(locals())
-DJANGO_SETTINGS_MODULE = myproject.settings
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -32,9 +29,8 @@ DEBUG = True
 ALLOWED_HOSTS = ['*']
 
 # Set the function invocation timeout
-print(os.environ.get('FUNCTION_INVOCATION_TIMEOUT'))
 FUNCTION_INVOCATION_TIMEOUT = int(os.environ.get('FUNCTION_INVOCATION_TIMEOUT', 600))
-print(FUNCTION_INVOCATION_TIMEOUT)
+
 # Application definition
 
 INSTALLED_APPS = [
