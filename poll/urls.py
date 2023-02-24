@@ -15,19 +15,21 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from questions.views import (question_detail,
-                             save_question_result, login_view, register_view,
-                             dashboard, create_poll, see_answers)
-from questions.views import *
+from questions.views import (question_detail , 
+save_question_result ,login_view , register_view ,
+ dashboard ,create_poll , see_answers)
+
 
 urlpatterns = [
-    path('', login_view, name="login"),
-    path('register/', register_view, name="register_view"),
-    path('dashboard/', dashboard, name="dashboard"),
-    path('create_poll/', create_poll, name="create_poll"),
-    path('see_answers/', see_answers, name="see_answers"),
-    path('question/<question_uid>/', question_detail, name="question_detail"),
-    path('api/save_question_result/', save_question_result),
+    path('' , login_view , name="login"),
+    path('register/' , register_view , name="register_view"),
+    path('dashboard/' , dashboard , name="dashboard"),
+    path('create_poll/' , create_poll , name="create_poll"),
+path('see_answers/' , see_answers , name="see_answers"),
+
+
+
+    path('question/<question_uid>/' , question_detail , name="question_detail"),
+    path('api/save_question_result/' , save_question_result),
     path('admin/', admin.site.urls),
-    path('git/', Git_Streak_view.as_view()),
 ]
