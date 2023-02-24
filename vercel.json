@@ -1,44 +1,27 @@
 {
-  "version": 2,
-  "builds": [
-    {
-      "src": "poll/wsgi.py",
-      "use": "@vercel/python",
-      "config": {
-        "maxLambdaSize": "15mb",
-        "runtime": "python3.9",
-        "pythonBuffered": true
+    "version": 2,
+    "builds": [
+      {
+        "src": "poll/wsgi.py",
+        "use": "@vercel/python",
+        "config": { "maxLambdaSize": "15mb", "runtime": "python3.9" }
+      },
+      {
+        "src": "build_files.sh",
+        "use": "@vercel/static-build",
+        "config": {
+          "distDir": "staticfiles_build"
+        }
       }
-    },
-    {
-      "src": "build_files.sh",
-      "use": "@vercel/static-build",
-      "config": {
-        "distDir": "staticfiles_build"
+    ],
+    "routes": [
+      {
+        "src": "/static/(.*)",
+        "dest": "/static/$1"
+      },
+      {
+        "src": "/(.*)",
+        "dest": "poll/wsgi.py"
       }
-    }
-  ],
-  "routes": [
-    {
-      "src": "/static/(.*)",
-      "dest": "/static/$1"
-    },
-    {
-      "src": "/commit_daily_file",
-      "methods": ["POST"],
-      "dest": ".vercel/handler.handler"
-    },
-    {
-      "src": "/cronjob",
-      "dest": ".vercel/handler.handler"
-    }
-  ],
-  "functions": {
-    "daily-commit": {
-      "memory": 128,
-      "runtime": "vercel-python@3.0.0",
-      "maxDuration": 60,
-      "schedule": "*/2 * * * *"
-    }
+    ]
   }
-}
