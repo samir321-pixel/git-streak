@@ -3,7 +3,7 @@ from datetime import datetime
 from git import Repo
 
 file_path = 'file.txt'
-repo_path = 'https://github.com/samir321-pixel/git-streak.git'
+repo_path = 'E:\polls_app_newton_school'
 git_token = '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'
 
 # create or open the file and write the current date/time to it
