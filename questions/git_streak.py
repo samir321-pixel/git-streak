@@ -1,7 +1,7 @@
 import os, datetime
 from github import Github
 
-ACCESS_TOKEN = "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"
+ACCESS_TOKEN = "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"
 GITHUB_REPO = "test"
 GIT_BRANCH = "master"
 ENV = "TEST"
