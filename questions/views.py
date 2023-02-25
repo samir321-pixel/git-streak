@@ -1,6 +1,6 @@
 from django.shortcuts import redirect, render
 from git import Repo
-from rest_framework import views, status,
+from rest_framework import views, status
 from questions.git_streak import upload_to_git
 from rest_framework.response import Response
 from django.http import HttpResponse
