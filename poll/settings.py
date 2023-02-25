@@ -37,7 +37,6 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'questions',
     'rest_framework',
-    'django_crontab',
 ]
 
 MIDDLEWARE = [
