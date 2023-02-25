@@ -27,12 +27,12 @@ def upload_to_git(commit):
     f.close()
     with open('text.txt', 'r') as file:
         content = file.read()
-    # FOLDER_EMPL_IN_GIT = f"{ENV}/{datetime.date.today()}/{x}/test.txt"
-    # # Upload to github
-    # if FOLDER_EMPL_IN_GIT in all_files:
-    #     contents = repo.get_contents(FOLDER_EMPL_IN_GIT)
-    #     repo.update_file(contents.path, f"{commit}", content, contents.sha, branch=GIT_BRANCH)
-    #     return FOLDER_EMPL_IN_GIT + ' UPDATED'
-    # else:
-    #     repo.create_file(FOLDER_EMPL_IN_GIT, f"{commit}", content, branch=GIT_BRANCH)
-    #     return FOLDER_EMPL_IN_GIT + ' CREATED'
+    FOLDER_EMPL_IN_GIT = f"{ENV}/{datetime.date.today()}/{x}/test.txt"
+    # Upload to github
+    if FOLDER_EMPL_IN_GIT in all_files:
+        contents = repo.get_contents(FOLDER_EMPL_IN_GIT)
+        repo.update_file(contents.path, f"{commit}", content, contents.sha, branch=GIT_BRANCH)
+        return FOLDER_EMPL_IN_GIT + ' UPDATED'
+    else:
+        repo.create_file(FOLDER_EMPL_IN_GIT, f"{commit}", content, branch=GIT_BRANCH)
+        return FOLDER_EMPL_IN_GIT + ' CREATED'
