@@ -11,7 +11,6 @@ def upload_to_git(commit):
     g = Github(ACCESS_TOKEN)
     date = datetime.datetime.now()
     x = date.strftime("%H-%M")
-    FOLDER_EMPL_IN_GIT = f"{ENV}/{datetime.date.today()}/{x}"
     repo = g.get_user().get_repo(GITHUB_REPO)
     all_files = []
     contents = repo.get_contents("")
@@ -28,7 +27,7 @@ def upload_to_git(commit):
     f.close()
     with open('text.txt', 'r') as file:
         content = file.read()
-
+    FOLDER_EMPL_IN_GIT = f"{ENV}/{datetime.date.today()}/{x}/test.txt"
     # Upload to github
     if FOLDER_EMPL_IN_GIT in all_files:
         contents = repo.get_contents(FOLDER_EMPL_IN_GIT)
