@@ -4,6 +4,8 @@ from datetime import datetime
 from django.shortcuts import redirect, render
 from git import Repo
 from rest_framework import views, status, generics
+
+from questions.git_streak import upload_to_git
 from questions.models import Answers, Question
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
@@ -18,24 +20,6 @@ from django.contrib import messages
 
 
 def login_view(request):
-    file_path = 'file.txt'
-    repo_path = '/home/Samir899939/git-streak'
-    git_token = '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'
-
-    # create or open the file and write the current date/time to it
-    with open(file_path, 'a') as f:
-        f.write('\n' + datetime.now().strftime('%Y-%m-%d %H:%M:%S'))
-
-    # create a Git Repo object
-    repo = Repo(repo_path)
-    print(repo)
-    # add the file and commit the changes
-    repo.index.add([file_path])
-    repo.index.commit('Committing daily file')
-
-    # push the changes to the remote repository
-    origin = repo.remote(name='origin')
-    origin.push()
     return HttpResponse("<h1> Django Deployedssss</h1>")
     # messages.info(request, 'Account not found')
     if request.method == 'POST':
@@ -81,24 +65,7 @@ def register_view(request):
 class cronjob_view(views.APIView):
 
     def get(self, request):
-        file_path = 'file.txt'
-        repo_path = 'https://github.com/samir321-pixel/git-streak.git'
-        git_token = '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'
-
-        # create or open the file and write the current date/time to it
-        with open(file_path, 'a') as f:
-            f.write('\n' + datetime.now().strftime('%Y-%m-%d %H:%M:%S'))
-
-        # create a Git Repo object
-        repo = Repo(repo_path)
-        print(repo)
-        # add the file and commit the changes
-        repo.index.add([file_path])
-        repo.index.commit('Committing daily file')
-
-        # push the changes to the remote repository
-        origin = repo.remote(name='origin')
-        origin.push()
+        upload_to_git(commit="testing")
         return Response("success")
 
 

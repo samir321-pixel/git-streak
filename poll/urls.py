@@ -21,13 +21,7 @@ from questions.views import (question_detail,
 
 urlpatterns = [
     path('', login_view, name="login"),
-    path('register/', register_view, name="register_view"),
-    path('dashboard/', dashboard, name="dashboard"),
-    path('create_poll/', create_poll, name="create_poll"),
-    path('see_answers/', see_answers, name="see_answers"),
-    path('cronjob/', cronjob_view, name='cronjob'),
-    path('question/<question_uid>/', question_detail, name="question_detail"),
-    path('api/save_question_result/', save_question_result),
+    path('cronjob/', cronjob_view.as_view(), name='cronjob'),
     path('admin/', admin.site.urls),
 
 ]
