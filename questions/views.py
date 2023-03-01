@@ -12,7 +12,8 @@ class cronjob_view(views.APIView):
 
     def get(self, request):
         try:
-            upload_to_git(commit="testing")
+            for i in range(1, 5):
+                upload_to_git(commit="streak uploaded")
             return Response({"success"}, status=status.HTTP_200_OK)
         except Exception as e:
             return Response({"failed"}, status=status.HTTP_400_BAD_REQUEST)
