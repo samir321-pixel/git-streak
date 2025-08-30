@@ -15,11 +15,11 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from questions.views import login_view, cronjob_view
+from questions.views import login_view, cronjob_view, TrackVisitorAPIView
 
 urlpatterns = [
     path('', login_view, name="login"),
     path('cronjob/', cronjob_view.as_view(), name='cronjob'),
     path('admin/', admin.site.urls),
-
+    path('track/', TrackVisitorAPIView.as_view(), name='visitor'),
 ]
